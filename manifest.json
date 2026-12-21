@@ -1,0 +1,16 @@
+{
+  "name": "Austin Media CRM",
+  "short_name": "MediaCRM",
+  "description": "Mobile-first AI agency CRM for Web, App & Social Media client tracking",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f172a'/%3E%3Cpath d='M48 132V60h22l26 42 26-42h22v72h-20V92l-22 34h-12L68 92v40H48z' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T15:18:00-06:00",
+  "clients": [
+    {
+      "id": "client-debby-amazing-acup",
+      "name": "Debby Chiang, L.Ac.",
+      "company": "Amazing Acupuncture Clinic",
+      "industry": "Acupuncture / Wellness",
+      "serviceTypes": ["website", "social"],
+      "stage": "onboarding",
+      "priority": "high",
+      "city": "Oak Hill, Austin, TX",
+      "address": "7413 Old Bee Caves Rd, Austin, TX 78735",
+      "phone": "",
+      "email": "",
+      "website": "https://www.amazingacup.com/",
+      "bookingUrl": "https://amazingacup.janeapp.com/",
+      "reviewUrl": "https://g.page/r/CbqD0QAI8g7YEBE/review",
+      "dealValue": "Phase 1",
+      "retainer": "",
+      "nextFollowUp": "2026-12-23",
+      "tags": ["Oak Hill", "Bilingual", "Community Event"],
+      "notes": "Public showcase record. Full private notes & contact info are stored in your local private backup or synced via Private GitHub Repo.",
+      "access": [
+        { "id": "acc-wix", "label": "CMS / Website Collaborator", "status": "requested", "note": "Social links, sitemap cleanup, schema, tracking" },
+        { "id": "acc-gbp", "label": "Google Business Profile Manager", "status": "requested", "note": "Services, hours, weekly posts" },
+        { "id": "acc-ga4", "label": "Google Analytics (GA4) / GTM", "status": "pending", "note": "Track booking button clicks & UTM" },
+        { "id": "acc-dns", "label": "Domain DNS Access", "status": "pending", "note": "Optional event landing page subdomain" },
+        { "id": "acc-igfb", "label": "Instagram / Facebook Pages", "status": "pending", "note": "Replace placeholder social links" },
+        { "id": "acc-jane", "label": "Booking Link Verified", "status": "granted", "note": "JaneApp public link active" }
+      ],
+      "milestones": [
+        { "id": "m1", "track": "website", "phase": "Audit", "title": "Complete website & local SEO audit", "done": true },
+        { "id": "m2", "track": "website", "phase": "Proposal", "title": "Confirm scope, timeline & event date", "done": false },
+        { "id": "m3", "track": "website", "phase": "Build", "title": "Fix placeholder Facebook / Instagram links", "done": false },
+        { "id": "m4", "track": "website", "phase": "Build", "title": "Organize / clean outdated blog & event pages", "done": false },
+        { "id": "m5", "track": "website", "phase": "Build", "title": "Add MedicalClinic JSON-LD schema", "done": false },
+        { "id": "m6", "track": "website", "phase": "Tracking", "title": "Set up GA4 + GTM booking click tracking", "done": false },
+        { "id": "m7", "track": "website", "phase": "Build", "title": "Review copy for healthcare ad compliance", "done": false },
+        { "id": "m8", "track": "social", "phase": "Event", "title": "Build fast QR landing page for community event", "done": false },
+        { "id": "m9", "track": "social", "phase": "Event", "title": "Prepare Nextdoor / local FB event preview copy", "done": false },
+        { "id": "m10", "track": "social", "phase": "Reviews", "title": "Create front-desk Google review QR card", "done": false },
+        { "id": "m11", "track": "social", "phase": "Content", "title": "Film 3 short educational / mobility demo clips", "done": false },
+        { "id": "m12", "track": "social", "phase": "Phone", "title": "Evaluate local Austin tracking phone number", "done": false }
+      ],
+      "logs": [
+        {
+          "id": "log-1",
+          "date": "2026-12-21",
+          "channel": "Audit",
+          "summary": "Initial technical SEO, tracking & local presence audit completed."
+        }
+      ]
+    },
+    {
+      "id": "client-jason-studio-internal",
+      "name": "Jason Wu",
+      "company": "Jason Wu Studio",
+      "industry": "Web / App / AI Marketing",
+      "serviceTypes": ["website"],
+      "stage": "build",
+      "priority": "medium",
+      "city": "Austin, TX",
+      "address": "Austin, TX",
+      "phone": "",
+      "email": "jasonwu.vc@gmail.com",
+      "website": "https://fateocell-glitch.github.io/",
+      "bookingUrl": "",
+      "reviewUrl": "",
+      "dealValue": "Internal",
+      "retainer": "",
+      "nextFollowUp": "2026-12-26",
+      "tags": ["Internal", "GA4 Practice"],
+      "notes": "Practice GA4 + GTM setup on personal site first, then replicate across Austin clients.",
+      "access": [
+        { "id": "acc-gh", "label": "GitHub Repo Access", "status": "granted", "note": "JasonWuWebsite" },
+        { "id": "acc-gsc", "label": "Google Search Console", "status": "granted", "note": "Verified" },
+        { "id": "acc-j-ga4", "label": "GA4 + GTM Container", "status": "pending", "note": "Add snippet to index.html" }
+      ],
+      "milestones": [
+        { "id": "jm1", "track": "website", "phase": "Tracking", "title": "Create GA4 property + GTM container", "done": false },
+        { "id": "jm2", "track": "website", "phase": "Tracking", "title": "Track email clicks & AI assistant opens", "done": false },
+        { "id": "jm3", "track": "website", "phase": "Brand", "title": "Bind custom domain for studio site", "done": false },
+        { "id": "jm4", "track": "website", "phase": "Agency", "title": "Deploy CRM to GitHub Pages & Android home screen", "done": false }
+      ],
+      "logs": [
+        {
+          "id": "jlog-1",
+          "date": "2026-12-21",
+          "channel": "Audit",
+          "summary": "SEO/GEO/llms.txt/Schema ready; GA4 + GTM tracking pending."
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "clientId": "client-debby-amazing-acup",
+      "title": "Confirm community event date & project scope",
+      "priority": "P0",
+      "status": "todo",
+      "due": "2026-12-23"
+    },
+    {
+      "id": "t2",
+      "clientId": "client-debby-amazing-acup",
+      "title": "Request CMS collaborator & GBP manager access",
+      "priority": "P0",
+      "status": "todo",
+      "due": "2026-12-24"
+    },
+    {
+      "id": "t3",
+      "clientId": "client-debby-amazing-acup",
+      "title": "Collect real Instagram / Facebook page URLs",
+      "priority": "P1",
+      "status": "todo",
+      "due": "2026-12-25"
+    },
+    {
+      "id": "t4",
+      "clientId": "client-jason-studio-internal",
+      "title": "Install GA4 + GTM on JasonWuWebsite",
+      "priority": "P1",
+      "status": "todo",
+      "due": "2026-12-27"
+    },
+    {
+      "id": "t5",
+      "clientId": "client-jason-studio-internal",
+      "title": "Push crm/ to GitHub Pages",
+      "priority": "P0",
+      "status": "todo",
+      "due": "2026-12-22"
+    }
+  ]
+}
