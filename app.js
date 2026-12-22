@@ -1,4 +1,4 @@
-const STORAGE_KEY = "austin_media_crm_data_v1";
+const STORAGE_KEY = "austin_media_crm_data_v2";
 const THEME_KEY = "austin_media_crm_theme";
 const GH_CONFIG_KEY = "austin_media_crm_gh_config";
 
@@ -11,6 +11,12 @@ const STAGE_LABELS = {
   launch: "上线验收 Launch",
   retainer: "月度增长 Retainer",
   paused: "暂停 Paused"
+};
+
+const MODEL_LABELS = {
+  retainer: { text: "月费型 Retainer", cls: "chip-green" },
+  custom: { text: "定制项目 High-Ticket", cls: "chip-primary" },
+  internal: { text: "内部资产 Internal", cls: "" }
 };
 
 const ACCESS_LABELS = {
@@ -64,6 +70,19 @@ const SOP_TEMPLATES = {
       { phase: "Reviews", title: "布置前台合规 Google 评价 QR 桌牌与诊后 24h 随访" },
       { phase: "Report", title: "输出月度归因报表（流量、来源、预约点击、评价增长）" }
     ]
+  },
+  "b2b-crm": {
+    name: "B2B 定制系统 / CRM 开发",
+    items: [
+      { phase: "Discovery", title: "完成客户业务层级与痛点调研 (Account/Contact/Project)" },
+      { phase: "Proposal", title: "交付 Concept PRD 与 MVP vs Phase 2 边界表" },
+      { phase: "Proposal", title: "制作可点击 UI 原型用于决策会议演示" },
+      { phase: "Scope", title: "冻结 MVP 功能范围、角色权限并签 SOW (50% 首款)" },
+      { phase: "Access", title: "确认云服务账号归客户名下并收集历史表格样本" },
+      { phase: "Build", title: "搭建账号体系、数据库 Schema 与 RBAC 权限" },
+      { phase: "Build", title: "实现核心漏斗、报价提醒与团队协作日志" },
+      { phase: "Launch", title: "团队真机 UAT、数据迁移、上线部署与培训交接" }
+    ]
   }
 };
 
@@ -71,6 +90,8 @@ let state = {
   tab: "dashboard",
   selectedClientId: null,
   clientFilter: "all",
+  trackFilter: "all",
+  milestoneTrackFilter: "all",
   taskFilter: "open",
   data: null
 };
@@ -227,6 +248,7 @@ function renderDashboard() {
     </div>
     ${clients.map((c) => {
       const p = getClientProgress(c);
+      const model = MODEL_LABELS[c.businessModel] || MODEL_LABELS.custom;
       return `
         <div class="card card-clickable" data-open-client="${esc(c.id)}">
           <div class="row">
@@ -237,6 +259,7 @@ function renderDashboard() {
             <span class="chip chip-primary">${esc(STAGE_LABELS[c.stage] || c.stage)}</span>
           </div>
           <div class="row-wrap">
+            <span class="chip ${model.cls}">${esc(model.text)}</span>
             ${(c.serviceTypes || []).map((t) => `<span class="chip">${t === "website" ? "🌐 Web" : t === "app" ? "📱 App" : "📣 Social"}</span>`).join("")}
             <span class="chip">进度 ${p.done}/${p.total} (${p.pct}%)</span>
           </div>
@@ -272,18 +295,29 @@ function renderDashboard() {
 function renderClients() {
   const filters = [
     { key: "all", label: "全部" },
+    { key: "proposal", label: "提案中" },
     { key: "onboarding", label: "接入中" },
     { key: "build", label: "搭建中" },
     { key: "retainer", label: "月度增长" },
     { key: "lead", label: "线索" }
   ];
-  const list = (state.data.clients || []).filter((c) => state.clientFilter === "all" || c.stage === state.clientFilter);
+  const tracks = [
+    { key: "all", label: "全部轨道" },
+    { key: "website", label: "🌐 Web" },
+    { key: "app", label: "📱 App/CRM" },
+    { key: "social", label: "📣 Social" }
+  ];
+  const list = (state.data.clients || []).filter((c) => {
+    const stageOk = state.clientFilter === "all" || c.stage === state.clientFilter;
+    const trackOk = state.trackFilter === "all" || (c.serviceTypes || []).includes(state.trackFilter);
+    return stageOk && trackOk;
+  });
 
   return `
     <div class="row">
       <div>
         <div class="page-title">客户列表</div>
-        <div class="muted">点击任意客户进入阶段清单与跟进日志</div>
+        <div class="muted">按漏斗阶段与业务轨道快速筛选</div>
       </div>
       <button class="btn btn-primary btn-sm" id="addClientInlineBtn">+ 新客户</button>
     </div>
@@ -291,10 +325,14 @@ function renderClients() {
     <div class="filter-row">
       ${filters.map((f) => `<button class="filter-pill ${state.clientFilter === f.key ? "active" : ""}" data-client-filter="${f.key}">${f.label}</button>`).join("")}
     </div>
+    <div class="filter-row" style="margin-top:-2px">
+      ${tracks.map((t) => `<button class="filter-pill ${state.trackFilter === t.key ? "active" : ""}" data-track-filter="${t.key}">${t.label}</button>`).join("")}
+    </div>
 
     ${list.map((c) => {
       const p = getClientProgress(c);
       const pendingAcc = (c.access || []).filter((a) => a.status !== "granted").length;
+      const model = MODEL_LABELS[c.businessModel] || MODEL_LABELS.custom;
       return `
         <div class="card card-clickable" data-open-client="${esc(c.id)}">
           <div class="row">
@@ -305,7 +343,8 @@ function renderClients() {
             <span class="chip chip-primary">${esc(STAGE_LABELS[c.stage] || c.stage)}</span>
           </div>
           <div class="row-wrap">
-            ${(c.tags || []).slice(0, 3).map((tag) => `<span class="chip">${esc(tag)}</span>`).join("")}
+            <span class="chip ${model.cls}">${esc(model.text)}</span>
+            ${(c.tags || []).slice(0, 2).map((tag) => `<span class="chip">${esc(tag)}</span>`).join("")}
             ${pendingAcc ? `<span class="chip chip-amber">待收权限 ${pendingAcc}</span>` : `<span class="chip chip-green">权限齐备</span>`}
           </div>
           <div class="progress-bar"><div class="progress-fill" style="width:${p.pct}%"></div></div>
@@ -364,8 +403,11 @@ function renderClientDetail(id) {
       <h2>交付进度 Checklist</h2>
       <button class="btn btn-sm" id="addMilestoneBtn">+ 节点</button>
     </div>
+    <div class="filter-row" style="margin-top:-2px">
+      ${["all", "website", "app", "social"].map((tk) => `<button class="filter-pill ${state.milestoneTrackFilter === tk ? "active" : ""}" data-ms-filter="${tk}">${tk === "all" ? "全部" : tk === "website" ? "🌐 Web" : tk === "app" ? "📱 App/CRM" : "📣 Social"}</button>`).join("")}
+    </div>
     <div class="card">
-      ${(c.milestones || []).map((m) => `
+      ${(c.milestones || []).filter((m) => state.milestoneTrackFilter === "all" || m.track === state.milestoneTrackFilter).map((m) => `
         <div class="check-item">
           <input type="checkbox" data-toggle-milestone="${esc(m.id)}" ${m.done ? "checked" : ""}>
           <div style="flex:1">
@@ -373,7 +415,7 @@ function renderClientDetail(id) {
             <div class="check-meta">${esc(m.track || "general")} · ${esc(m.phase || "Task")}</div>
           </div>
         </div>
-      `).join("") || `<div class="muted">暂无里程碑，可从 SOP 模板一键导入</div>`}
+      `).join("") || `<div class="muted">该轨道下暂无里程碑，可从 SOP 模板一键导入</div>`}
     </div>
 
     <div class="section-header">
@@ -717,6 +759,20 @@ function bindViewEvents() {
   document.querySelectorAll("[data-client-filter]").forEach((b) => {
     b.onclick = () => {
       state.clientFilter = b.dataset.clientFilter;
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-track-filter]").forEach((b) => {
+    b.onclick = () => {
+      state.trackFilter = b.dataset.trackFilter;
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-ms-filter]").forEach((b) => {
+    b.onclick = () => {
+      state.milestoneTrackFilter = b.dataset.msFilter;
       render();
     };
   });

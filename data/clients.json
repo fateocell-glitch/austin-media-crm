@@ -1,12 +1,13 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-21T15:18:00-06:00",
+  "version": 2,
+  "updatedAt": "2026-12-21T19:52:00-06:00",
   "clients": [
     {
       "id": "client-debby-amazing-acup",
       "name": "Debby Chiang, L.Ac.",
       "company": "Amazing Acupuncture Clinic",
       "industry": "Acupuncture / Wellness",
+      "businessModel": "retainer",
       "serviceTypes": ["website", "social"],
       "stage": "onboarding",
       "priority": "high",
@@ -18,10 +19,10 @@
       "bookingUrl": "https://amazingacup.janeapp.com/",
       "reviewUrl": "https://g.page/r/CbqD0QAI8g7YEBE/review",
       "dealValue": "Phase 1",
-      "retainer": "",
+      "retainer": "Monthly Retainer TBD",
       "nextFollowUp": "2026-12-23",
-      "tags": ["Oak Hill", "Bilingual", "Community Event"],
-      "notes": "Public showcase record. Full private notes & contact info are stored in your local private backup or synced via Private GitHub Repo.",
+      "tags": ["Cash-Pay Wellness", "Oak Hill", "Bilingual", "First Case Study"],
+      "notes": "Local marketing + web conversion funnel. Public showcase record (sensitive notes & contact info stored locally / in Private repo).",
       "access": [
         { "id": "acc-wix", "label": "CMS / Website Collaborator", "status": "requested", "note": "Social links, sitemap cleanup, schema, tracking" },
         { "id": "acc-gbp", "label": "Google Business Profile Manager", "status": "requested", "note": "Services, hours, weekly posts" },
@@ -54,10 +55,56 @@
       ]
     },
     {
+      "id": "client-cre-design-studio",
+      "name": "Principal / Studio Lead",
+      "company": "CRE Design Studio (Prospect)",
+      "industry": "Commercial Real Estate Design (6-person B2B)",
+      "businessModel": "custom",
+      "serviceTypes": ["website", "app"],
+      "stage": "proposal",
+      "priority": "high",
+      "city": "Austin, TX",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "website": "",
+      "bookingUrl": "",
+      "reviewUrl": "",
+      "dealValue": "High Ticket (TBD)",
+      "retainer": "",
+      "nextFollowUp": "2027-01-06",
+      "tags": ["B2B CRE", "Custom CRM", "6-Person Team", "High Ticket"],
+      "notes": "Post-New-Year meeting scheduled to review Concept, clickable UI prototype, and MVP vs Phase 2 PRD. Recommended stack: Next.js (Vercel) + Supabase (Auth/Postgres/RLS).",
+      "access": [
+        { "id": "cre-acc-1", "label": "Current client spreadsheets / sample fields", "status": "pending", "note": "Needed for data migration & schema mapping" },
+        { "id": "cre-acc-2", "label": "Email / Calendar system check (Google vs M365)", "status": "pending", "note": "Decide MVP manual log vs Phase 2 sync" },
+        { "id": "cre-acc-3", "label": "Role permissions matrix (Admin / Lead / Staff)", "status": "pending", "note": "Confirm who can view fee amounts" }
+      ],
+      "milestones": [
+        { "id": "cre-m1", "track": "app", "phase": "Discovery", "title": "Complete B2B CRE CRM Concept & PRD draft", "done": true },
+        { "id": "cre-m2", "track": "app", "phase": "Proposal", "title": "Build clickable UI prototype for post-New-Year demo", "done": false },
+        { "id": "cre-m3", "track": "app", "phase": "Proposal", "title": "Prepare 6 discovery questions & MVP vs Phase 2 table", "done": true },
+        { "id": "cre-m4", "track": "app", "phase": "Proposal", "title": "Run post-New-Year concept meeting & confirm budget", "done": false },
+        { "id": "cre-m5", "track": "app", "phase": "Scope", "title": "Freeze MVP requirements & sign SOW (50% deposit)", "done": false },
+        { "id": "cre-m6", "track": "website", "phase": "Build", "title": "Set up Supabase Auth, DB schema & 3-role RBAC", "done": false },
+        { "id": "cre-m7", "track": "app", "phase": "Build", "title": "Build Accounts, Contacts, CRE Pipeline & +7d Proposal alerts", "done": false },
+        { "id": "cre-m8", "track": "app", "phase": "Launch", "title": "Team UAT, data import, Vercel deploy & handover", "done": false }
+      ],
+      "logs": [
+        {
+          "id": "cre-log-1",
+          "date": "2026-12-21",
+          "channel": "Strategy",
+          "summary": "Created 01_crm_concept_prd.md covering US CRE hierarchy (Account -> Contact -> Project -> Proposal), 3-role RBAC, and recommended Next.js + Supabase stack."
+        }
+      ]
+    },
+    {
       "id": "client-jason-studio-internal",
       "name": "Jason Wu",
       "company": "Jason Wu Studio",
       "industry": "Web / App / AI Marketing",
+      "businessModel": "internal",
       "serviceTypes": ["website"],
       "stage": "build",
       "priority": "medium",
@@ -82,7 +129,7 @@
         { "id": "jm1", "track": "website", "phase": "Tracking", "title": "Create GA4 property + GTM container", "done": false },
         { "id": "jm2", "track": "website", "phase": "Tracking", "title": "Track email clicks & AI assistant opens", "done": false },
         { "id": "jm3", "track": "website", "phase": "Brand", "title": "Bind custom domain for studio site", "done": false },
-        { "id": "jm4", "track": "website", "phase": "Agency", "title": "Deploy CRM to GitHub Pages & Android home screen", "done": false }
+        { "id": "jm4", "track": "website", "phase": "Agency", "title": "Deploy CRM to GitHub Pages & Android home screen", "done": true }
       ],
       "logs": [
         {
@@ -90,6 +137,12 @@
           "date": "2026-12-21",
           "channel": "Audit",
           "summary": "SEO/GEO/llms.txt/Schema ready; GA4 + GTM tracking pending."
+        },
+        {
+          "id": "jlog-2",
+          "date": "2026-12-21",
+          "channel": "Launch",
+          "summary": "Pushed Austin Media CRM v1 to github.com/fateocell-glitch/austin-media-crm."
         }
       ]
     }
@@ -112,6 +165,22 @@
       "due": "2026-12-24"
     },
     {
+      "id": "t-cre-1",
+      "clientId": "client-cre-design-studio",
+      "title": "Build clickable CRE CRM UI prototype before New Year meeting",
+      "priority": "P0",
+      "status": "todo",
+      "due": "2027-01-03"
+    },
+    {
+      "id": "t-cre-2",
+      "clientId": "client-cre-design-studio",
+      "title": "Prepare meeting deck: Concept PRD + 6 discovery questions",
+      "priority": "P1",
+      "status": "todo",
+      "due": "2027-01-05"
+    },
+    {
       "id": "t3",
       "clientId": "client-debby-amazing-acup",
       "title": "Collect real Instagram / Facebook page URLs",
@@ -130,7 +199,7 @@
     {
       "id": "t5",
       "clientId": "client-jason-studio-internal",
-      "title": "Push crm/ to GitHub Pages",
+      "title": "Enable GitHub Pages & add CRM to Android home screen",
       "priority": "P0",
       "status": "todo",
       "due": "2026-12-22"
