@@ -1,4 +1,4 @@
-const STORAGE_KEY = "austin_media_crm_data_v2";
+const STORAGE_KEY = "austin_media_crm_data_v3";
 const THEME_KEY = "austin_media_crm_theme";
 const GH_CONFIG_KEY = "austin_media_crm_gh_config";
 
@@ -120,13 +120,17 @@ function saveLocal() {
   updateSyncBadge();
 }
 
+const SUN_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+const MOON_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
 function updateSyncBadge() {
   const cfg = getGhConfig();
-  const badge = $("#syncBadge");
+  const textEl = $("#syncText");
+  if (!textEl) return;
   if (cfg.owner && cfg.repo && cfg.token) {
-    badge.textContent = `已连 GitHub: ${cfg.owner}/${cfg.repo}`;
+    textEl.textContent = `${cfg.repo} · synced`;
   } else {
-    badge.textContent = `本地保存 · ${formatDate(state.data?.updatedAt)}`;
+    textEl.textContent = `demo · ${formatDate(state.data?.updatedAt)}`;
   }
 }
 
@@ -193,8 +197,8 @@ async function resetToSeed(showMsg = true) {
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem(THEME_KEY, theme);
-  $("#themeToggle").textContent = theme === "dark" ? "☀️" : "🌙";
-  $("#themeColorMeta").setAttribute("content", theme === "dark" ? "#0b1120" : "#ffffff");
+  $("#themeToggle").innerHTML = theme === "dark" ? SUN_ICON : MOON_ICON;
+  $("#themeColorMeta").setAttribute("content", theme === "dark" ? "#08090a" : "#f7f8f8");
 }
 
 function render() {
@@ -556,15 +560,15 @@ function renderSync() {
     </div>
 
     <div class="card">
-      <strong>GitHub Repo 双向同步（可选，推荐）</strong>
-      <div class="muted" style="margin:4px 0 12px">填上你的私有 Repo 与 Fine-grained PAT（仅授予 Contents: Read/Write），Token 只保存在当前设备浏览器里。</div>
+      <strong>GitHub 私有数据仓同步（推荐）</strong>
+      <div class="muted" style="margin:4px 0 12px">公开仓库仅托管界面代码；真实客户数据存放在你的 <code>Private</code> 仓库（如 <code>austin-media-crm-data</code>），Token 仅保存在本机浏览器。</div>
       <div class="form-group">
         <label>GitHub Owner（用户名）</label>
-        <input class="input" id="ghOwner" placeholder="例如 fateocell-glitch" value="${esc(cfg.owner || "")}">
+        <input class="input" id="ghOwner" placeholder="fateocell-glitch" value="${esc(cfg.owner || "fateocell-glitch")}">
       </div>
       <div class="form-group">
-        <label>Repo 名称</label>
-        <input class="input" id="ghRepo" placeholder="例如 MediaMarketing" value="${esc(cfg.repo || "")}">
+        <label>Private Data Repo 名称</label>
+        <input class="input" id="ghRepo" placeholder="austin-media-crm-data" value="${esc(cfg.repo || "austin-media-crm-data")}">
       </div>
       <div class="form-group">
         <label>分支 Branch</label>
@@ -572,16 +576,16 @@ function renderSync() {
       </div>
       <div class="form-group">
         <label>JSON 文件路径</label>
-        <input class="input" id="ghPath" placeholder="crm/data/clients.json" value="${esc(cfg.path || "crm/data/clients.json")}">
+        <input class="input" id="ghPath" placeholder="clients.json" value="${esc(cfg.path || "clients.json")}">
       </div>
       <div class="form-group">
-        <label>Personal Access Token (仅存本机)</label>
+        <label>Fine-grained PAT (仅授该私有仓 Contents: R/W)</label>
         <input class="input" type="password" id="ghToken" placeholder="github_pat_..." value="${esc(cfg.token || "")}">
       </div>
       <div class="row-wrap">
         <button class="btn btn-primary" id="saveGhCfgBtn">保存配置</button>
-        <button class="btn" id="ghPullBtn">⬇️ 从 GitHub 拉取</button>
-        <button class="btn" id="ghPushBtn">⬆️ 推送到 GitHub</button>
+        <button class="btn" id="ghPullBtn">拉取 Pull</button>
+        <button class="btn" id="ghPushBtn">推送 Push</button>
       </div>
     </div>
   `;
