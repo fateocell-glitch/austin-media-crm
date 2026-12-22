@@ -1004,7 +1004,7 @@ function bindViewEvents() {
       if (!cfg.owner || !cfg.repo || !cfg.token) return showToast("请先填写并保存 GitHub 配置");
       try {
         const res = await ghApiFetch(cfg, "GET");
-        const decoded = decodeURIComponent(escape(atob(res.content.replace(/\s/g, ""))));
+        const decoded = decodeURIComponent(escape(atob(res.content.replace(/\s/g, "")))).replace(/^\uFEFF/, "");
         state.data = JSON.parse(decoded);
         saveLocal();
         render();
